@@ -20,7 +20,7 @@ Same goes for browsers. Other than the tracker everything else works as intended
  1. Install NGINX Proxy Manager Plus (Use Host Path, instead of ixVolume)
  2. Create a Custom App for the backend (Discover Apps, 3 dot, Install via YAML) using the truenas-custom-app.yaml
  3. Create a DDNS (I used [No-IP](noip.com), but you can use whatever you want)
- 4. Move the opentag folder into the NGINX's host folder eg: "\\TRUENAS\apps\nginxpmplus\opentag" (This is a generic location, you may have to change it according to your setup)
+ 4. Move the opentag folder into the NGINX's host folder eg: "\\TRUENAS\apps\nginxpmplus\opentag" (This is a generic location, you may have to change it according to your setup. Also you need to give yourself permissions to nginx's folder in TrueNAS), or a separate folder, you linked to nginxpmp with a mount path in it's app settings (This is the preferred option)
  5. Create a Proxy Host (values use "" for better visibility. Copy it without them), where: Domain Name: "{Your DDNS}"; Scheme: "path:" ; Forward Hostname / IP / Path: "/data/opentag/webapp/" (You may have to change it according to your setup); Leave everything else as is
  6. Go to Custom Locations /path: "/ws/"; Scheme: "http://"; Forward Hostname / IP / Path: {Your NAS' IP}; Forward Port: "3000"
  7. Scroll down and click on "Add Location", then fill everything as in step 14, but /path: should be /api/ instead of /ws/
